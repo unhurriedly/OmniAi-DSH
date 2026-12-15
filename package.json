@@ -1,12 +1,18 @@
 {
   "name": "@local/omni-ai-workbench",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
+  "engines": { "dsh": "^0.3.0-rc.1" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/unhurriedly/OmniAi-DSH.git"
+  },
+  "keywords": ["dsh", "dsh-plugin", "omniai"],
   "peerDependencies": {
     "@deepseek-ai/schemastery": "^3.19.0"
   },
   "type": "module",
-  "description": "OmniAi multi-site Desktop workbench",
+  "description": "OmniAi for DSH Desktop: browse 17 AI sites, compare up to three side by side and toggle DSH with a macOS shortcut.",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
@@ -26,6 +32,7 @@
     "hotkey-host.js",
     "native/bin",
     "native/WindowHotkey.swift",
+    "native/README.md",
     "native/build.sh"
   ],
   "dsh": {

@@ -1,14 +1,40 @@
-# OmniAi · DSH 第二轮
+# OmniAi for DSH Desktop
 
-侧栏 OmniAi 打开 17 站点工作台。站点定义、图标、44px 顶栏和市场设计来自当前 OmniAi 0.6.4；WebView 租约接入参考 SeedAI。
+在 DeepSeek Harness 桌面端的左侧栏打开 17 个 AI 网站，单独使用或最多三站并排对比。各站使用自己的网页和账号，需分别登录、分别提问。协作模式不会群发问题，也不会自动汇总回答。
 
-新增站点统一在 `sites.js` 的 `sites` 注册 id、名称、入口 URL 和 icon，并在 `icons` 提供 14px、`currentColor` 图标。市场、固定顶栏、排序、专注／协作模式和独立浏览器分区均按站点定义自动接入；`globalIds` 仅控制海外站点标记，默认固定列表在 `client.js` 的 `normalizePrefs` 中单独维护。静态资源路由和打包清单已包含 `sites.js`，新增普通站点无需修改 Host 或浏览器生命周期。
+## 安装
 
-千问办公（https://qwenwork.cn/signin）和 WorkBuddy（https://www.workbuddy.cn/login）在市场中按需固定，不改动已有固定列表。官方 SVG 原件及来源记录见 `assets/sites/README.md`；界面版本保留官方主体轮廓，去除背景和渐变，以单色遮罩适配明暗主题。第三方登录和登录后的页面仍需用户实测。
+需要提供内嵌浏览器的 **DSH Desktop**。插件 v0.1.2 声明的 DSH 兼容范围为 `^0.3.0-rc.1`，本机验证环境为 `0.3.0-rc.1`。普通浏览器中的 DSH Web 不提供该工作台所需的 WebView。
 
-右上角站点市场可固定/取消站点，顶栏拖动排序。专注模式单站显示；协作最多选择三个站点，点击顶栏切焦点，拖动调整左右顺序。窄窗口按每屏 420px 暂时减少显示数量。两种模式分别保存普通偏好。帮助面板包含登录、布局和快捷键说明。页面不显示加载状态条；网页右键菜单支持刷新。
+1. 在 DSH Desktop 打开 **插件 → 添加插件**，输入下方 GitHub 安装地址。
+2. 核对仓库和包名 `@local/omni-ai-workbench`，确认安装并启用。插件会在当前配置的所有会话中生效，Host 代码在宿主进程中运行，请仅安装可信版本。
+3. 点击左侧栏 **OmniAi**，打开右上角的站点市场。首次使用默认显示 DeepSeek；已有用户会恢复上次的选择。
 
-需 DSH Desktop 浏览器租约能力。每站点独立进程期分区。工作台首次打开后驻留在 root-scoped shell.overlay，main 插槽仅提供本插件的布局占位。切回对话只隐藏驻留面板，不移除或重挂 WebView，不释放租约，因此保留网页 DOM、滚动和未发送输入；GUI 重载、插件禁用或完整退出 DSH 仍会销毁页面。完整退出 DSH 后不承诺登录保持。Google 登录、验证码及第三方登录需用户实测。没有代理、授权、Agent 工具或灵动岛。
+```text
+github:unhurriedly/OmniAi-DSH#v0.1.2
+```
+
+也可以直接对 DSH 说：“请安装并启用 `github:unhurriedly/OmniAi-DSH#v0.1.2`。”需要使用 DSH 的 Git 更新功能时，请把标签换成对应的完整 40 位提交 SHA，见 [Releases](https://github.com/unhurriedly/OmniAi-DSH/releases)。
+
+**从本地版切换或手动升级**：先保存网页中未发送的内容，记下热键设置。在插件管理中移除旧的同名包，再安装指定版本。仅禁用不会解除原安装来源。若安装失败，可下载对应标签的源码，解压后在“添加插件”中选择包含 `package.json` 的目录。卸载时直接在插件管理中移除 OmniAi。
+
+## 使用
+
+| 操作 | 方法 |
+| --- | --- |
+| 调整顶栏 | 在站点市场点选以固定或取消，专注模式至少保留一个。拖动顶栏标签排序。 |
+| 并排对比 | 在站点市场切换到“协作”，选择 1 至 3 站，点击标签切换焦点。每屏按 420 px 计算，窗口过窄时暂时减少显示数量。 |
+| 切换站点 | 工作台持有焦点时按 `⌘/Ctrl + 1–9`。专注与协作分别记住站点和排列顺序。 |
+| 刷新单站 | 在目标网页上右键，选择“刷新当前页面”。 |
+| 查阅帮助 | 点击右上角 `?`，查看快捷键、设置说明和新手引导。按 `Esc` 关闭。 |
+
+默认固定：DeepSeek、GLM、豆包、MiniMax、Kimi、文心。市场还提供 Claude、ChatGPT、Gemini、Google Flow、Manus、Perplexity、Qwen、即梦、扣子、千问办公、WorkBuddy。
+
+## 页面与登录
+
+首次打开工作台会为全部内置站点创建独立的 WebView，包括未固定的站点，因此会产生网络请求并占用内存。各站使用独立的浏览器存储分区。切回 DSH 对话只隐藏工作台，保留页面、滚动位置和未发送的输入。刷新整个 DSH 界面、禁用插件或退出应用会销毁页面，重启后可能需要重新登录。
+
+插件不提供代理或第三方账号。单站打不开时，先检查网络和账号，再右键刷新该站。验证码、Google 登录和第三方跳转能否完成取决于网站对内嵌浏览器的支持。
 
 ## macOS 全局显示／隐藏 DSH
 
@@ -18,4 +44,11 @@ DSH 前台时触发会隐藏整个应用；DSH 在后台时通过官方 dsh://op
 
 目前提供 macOS 12+ arm64 与 x86_64 二进制。Intel 仅交叉编译；本机已验证 arm64 原生热键注册、冲突和退出清理。辅助程序尚未做 Developer ID 签名／公证，发布给其他用户前需补齐这一步；首次下载可能被 macOS 安全策略阻止。源码及构建说明见 native/README.md。
 
-右键定位依据：当前运行 Electron 44.7.0 / Chromium 152.0.7977.130。Chromium 的 RenderFrameHostImpl::ShowContextMenu 已将点转换到 root 坐标，Electron converter 和 guest-view-manager 原样转发，因此不得再次叠加 WebView 左上角。源码参考：https://github.com/chromium/chromium/blob/152.0.7977.130/content/browser/renderer_host/render_frame_host_impl.cc#L9922 及 https://github.com/electron/electron/blob/v44.7.0/shell/common/gin_converters/content_converter.cc 。菜单转换根 DIP 到宿主 CSS 像素后，按实际菜单尺寸避让边界。
+## 开发
+
+站点入口与图标在 `sites.js`，默认固定列表在 `client.js` 的 `normalizePrefs`。站点图标归各自权利方所有，部分来源见 [图标说明](assets/sites/README.md)。本地调试时从插件管理器安装仓库目录，无需构建前端。以下命令在 macOS 的 DSH 终端中运行，使用宿主提供的依赖：
+
+```sh
+ELECTRON_RUN_AS_NODE=1 "$DSH_NODE_EXECUTABLE" --test test/*.js
+npm pack --dry-run --ignore-scripts
+```
