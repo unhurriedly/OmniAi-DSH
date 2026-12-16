@@ -99,7 +99,7 @@ window.__OmniAiSites__ = {
     {
       "id": "workbuddy",
       "name": "WorkBuddy",
-      "url": "https://www.workbuddy.cn/login",
+      "url": "https://www.workbuddy.cn/app",
       "icon": "icon-workbuddy"
     }
   ],
