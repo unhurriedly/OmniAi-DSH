@@ -46,6 +46,8 @@ DSH 前台时触发会隐藏整个应用；DSH 在后台时通过官方 dsh://op
 
 ## 开发
 
+完整开发流程、文件职责、验证与发布索引见 [DEVELOPMENT.md](DEVELOPMENT.md)。
+
 站点入口与图标在 `sites.js`，默认固定列表在 `client.js` 的 `normalizePrefs`。站点图标归各自权利方所有，部分来源见 [图标说明](assets/sites/README.md)。本地调试时从插件管理器安装仓库目录，无需构建前端。以下命令在 macOS 的 DSH 终端中运行，使用宿主提供的依赖：
 
 ```sh
