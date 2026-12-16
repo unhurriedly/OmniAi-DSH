@@ -231,16 +231,36 @@ html[data-platform="darwin"][data-fullscreen] [data-sidebar-collapsed]:has([data
     function apply(ctx) {
       ctx.effect(()=>ctx.locale.register(NS,messages),'OmniAi translations')
       const t=ctx.locale.bind(NS)
-      let scripts=[]
-      const assets=new Promise((resolve,reject)=>{
-        let remaining=2
-        for(const name of ['sites.js','browser.js']) {
-          const script=document.createElement('script');script.src='/omni-ai-workbench/assets/'+name
-          script.onload=()=>{if(--remaining===0){const data=window.__OmniAiSites__,core=window.__OmniAiBrowserCore__;if(!Array.isArray(data?.sites)||!Array.isArray(data.globalIds)||!data.icons||typeof core?.createPage!=='function')reject(new Error('Invalid browser resources'));else resolve({data,core})}}
-          script.onerror=()=>reject(new Error(name));scripts.push(script)
+      let scripts=new Set(),timers=new Set(),disposed=false
+      function wait(ms){return new Promise(resolve=>{const timer=setTimeout(()=>{timers.delete(timer);resolve()},ms);timers.add(timer)})}
+      async function loadScript(name){
+        let lastError
+        for(let attempt=0;attempt<8;attempt++){
+          if(disposed)throw new Error(name)
+          try{
+            await new Promise((resolve,reject)=>{
+              const script=document.createElement('script')
+              script.src='/omni-ai-workbench/assets/'+name+(attempt?'?retry='+attempt:'')
+              const done=()=>{scripts.delete(script);script.onload=null;script.onerror=null;script.remove()}
+              script.onload=()=>{done();resolve()}
+              script.onerror=()=>{done();reject(new Error(name))}
+              scripts.add(script);document.head.appendChild(script)
+            })
+            return
+          }catch(error){
+            lastError=error
+            if(attempt<7)await wait(Math.min(250*(2**attempt),2000))
+          }
         }
+        throw lastError||new Error(name)
+      }
+      const assets=Promise.all(['sites.js','browser.js'].map(loadScript)).then(()=>{
+        const data=window.__OmniAiSites__,core=window.__OmniAiBrowserCore__
+        if(!Array.isArray(data?.sites)||!Array.isArray(data.globalIds)||!data.icons||typeof core?.createPage!=='function')throw new Error('Invalid browser resources')
+        return {data,core}
       })
-      ctx.effect(()=>{scripts.forEach(s=>document.head.appendChild(s));return()=>{scripts.forEach(s=>s.remove());scripts=[]}},'OmniAi resources')
+      assets.catch(()=>{})
+      ctx.effect(()=>()=>{disposed=true;timers.forEach(clearTimeout);timers.clear();scripts.forEach(s=>s.remove());scripts.clear()},'OmniAi resources')
       ctx.slots.inject('main',()=>ctx.slots.register({name:'main',key:ID,locale:NS},PanelSeat))
       ctx.slots.inject('shell.overlay',()=>ctx.slots.register({name:'shell.overlay',id:ID+'-resident',order:0,locale:NS,inject:()=>({t,assets})},ResidentPanel))
       ctx.slots.inject('sidebar.panellist',()=>ctx.slots.register({name:'sidebar.panellist',id:ID,order:25,locale:NS,label:()=>t('title')},Icon))

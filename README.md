@@ -4,17 +4,17 @@
 
 ## 安装
 
-需要提供内嵌浏览器的 **DSH Desktop**。插件 v0.1.2 声明的 DSH 兼容范围为 `^0.3.0-rc.1`，本机验证环境为 `0.3.0-rc.1`。普通浏览器中的 DSH Web 不提供该工作台所需的 WebView。
+需要提供内嵌浏览器的 **DSH Desktop**。插件 v0.1.3 声明的 DSH 兼容范围为 `^0.3.0-rc.1`，本机验证环境为 `0.3.0-rc.1`。普通浏览器中的 DSH Web 不提供该工作台所需的 WebView。
 
 1. 在 DSH Desktop 打开 **插件 → 添加插件**，输入下方 GitHub 安装地址。
 2. 核对仓库和包名 `@local/omni-ai-workbench`，确认安装并启用。插件会在当前配置的所有会话中生效，Host 代码在宿主进程中运行，请仅安装可信版本。
 3. 点击左侧栏 **OmniAi**，打开右上角的站点市场。首次使用默认显示 DeepSeek；已有用户会恢复上次的选择。
 
 ```text
-github:unhurriedly/OmniAi-DSH#v0.1.2
+github:unhurriedly/OmniAi-DSH#v0.1.3
 ```
 
-也可以直接对 DSH 说：“请安装并启用 `github:unhurriedly/OmniAi-DSH#v0.1.2`。”需要使用 DSH 的 Git 更新功能时，请把标签换成对应的完整 40 位提交 SHA，见 [Releases](https://github.com/unhurriedly/OmniAi-DSH/releases)。
+也可以直接对 DSH 说：“请安装并启用 `github:unhurriedly/OmniAi-DSH#v0.1.3`。”需要使用 DSH 的 Git 更新功能时，请把标签换成对应的完整 40 位提交 SHA，见 [Releases](https://github.com/unhurriedly/OmniAi-DSH/releases)。
 
 **从本地版切换或手动升级**：先保存网页中未发送的内容，记下热键设置。在插件管理中移除旧的同名包，再安装指定版本。仅禁用不会解除原安装来源。若安装失败，可下载对应标签的源码，解压后在“添加插件”中选择包含 `package.json` 的目录。卸载时直接在插件管理中移除 OmniAi。
 

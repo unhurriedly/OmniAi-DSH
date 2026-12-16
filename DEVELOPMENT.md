@@ -2,7 +2,7 @@
 
 本文档是开发入口索引：先说明每个文件负责什么，再按“新增站点、改 UI、改 WebView、改 Host API、改热键、改图标、发版”等常见流程说明应看哪里、改哪里、如何验证。
 
-需要先看用户安装和使用说明时，请先读 [README.md](README.md)。本插件当前版本为 `0.1.2`，声明兼容 DSH `^0.3.0-rc.1`，本机验证版本为 `0.3.0-rc.1`。
+需要先看用户安装和使用说明时，请先读 [README.md](README.md)。本插件当前版本为 `0.1.3`，声明兼容 DSH `^0.3.0-rc.1`，本机验证版本为 `0.3.0-rc.1`。
 
 ## 1. 先看哪里：按任务定位
 
@@ -225,9 +225,8 @@ npm pack --dry-run --ignore-scripts
 
 - 本地开发时：在 DSH 插件管理中使用“添加插件”选择当前仓库目录，安装会形成 `link:` 依赖；修改磁盘文件后，通过 `plugin_manager` 的 `set_plugin`（`enabled: true`）触发重新组合。
 - 从 GitHub 安装时，使用固定标签或完整提交，例如：
-  `github:unhurriedly/OmniAi-DSH#v0.1.2`
-  或完整提交 SHA：
-  `github:unhurriedly/OmniAi-DSH#712af218f56283781e2955e10cacf8620a88fac5`
+  `github:unhurriedly/OmniAi-DSH#v0.1.3`
+  需要使用 DSH 的 Git 更新功能时，在对应版本的 Release 或 GitHub commit 页面复制完整 40 位提交 SHA。
 - 当前包名是 `@local/omni-ai-workbench`。本地 `link:` 与 GitHub 版本同名，切换来源时先移除旧包，再安装目标版本；只禁用不会改变依赖来源。
 - 安装后检查 Profile 的 `package.json`、`node_modules/@local/omni-ai-workbench` 来源和插件版本，不要只看界面是否出现。
 - 本地 Profile 中已有的热键配置可能被保留；安装/重装前先记录 `Option+Space` 等设置和未发送的网页输入。
@@ -238,13 +237,13 @@ npm pack --dry-run --ignore-scripts
 2. 更新 `package.json` 的 `version`；如运行环境版本变化，按 DSH 当前版本更新 `engines.dsh`。当前使用 `^0.3.0-rc.1`。
 3. 确认 `package.json` 的 `files` 覆盖所有运行时文件，包括 `index.js`、`client.js`、`browser.js`、`sites.js`、`assets/sites`、`locale`、`icon.png`、`README.md`、`hotkey-host.js`、`native/bin`、`native/WindowHotkey.swift`、`native/README.md`、`native/build.sh` 和 `cordis.patch.yml`。
 4. 检查 `git diff`、`git status`，确认没有 `.DS_Store`、`node_modules`、本地 `.tgz`、日志或 `.build-cache` 被提交；`.gitignore` 已覆盖这些内容。
-5. 提交代码，创建版本标签（如 `v0.1.2`）并推送 `main` 和标签：
+5. 提交代码，创建版本标签（如 `v0.1.3`）并推送 `main` 和标签：
    ```sh
    git add .
-   git commit -m "release: v0.1.2"
-   git tag v0.1.2
+   git commit -m "release: v0.1.3"
+   git tag v0.1.3
    git push -u origin main
-   git push origin v0.1.2
+   git push origin v0.1.3
    ```
 6. 如需提供下载包，生成并检查 `npm pack --ignore-scripts`；可在 GitHub Release 附上 `.tgz`。安装说明继续使用 GitHub 固定标签或完整提交，而不是本地路径。
 7. 发布新版本后，最好在一个隔离目录重新 clone/checkout 对应标签，运行测试，再执行一次实际插件安装验证。
@@ -367,14 +366,14 @@ description:
 
 ```yaml
 icon: https://raw.githubusercontent.com/unhurriedly/OmniAi-DSH/main/icon.png
-tarball: https://github.com/unhurriedly/OmniAi-DSH/releases/download/v0.1.2/local-omni-ai-workbench-0.1.2.tgz
+tarball: https://github.com/unhurriedly/OmniAi-DSH/releases/download/v0.1.3/local-omni-ai-workbench-0.1.3.tgz
 ```
 
 - `icon` 必须是 GitHub 托管的**位图**（`png`、`jpg`、`jpeg`、`webp`），
   **不接受 SVG**，市场卡片约按 96px 展示。当前仓库的 `icon.png` 是
   128×128 位图，可作为候选；提交前确认它是不是希望展示的图标。
 - `tarball` 是可选预构建包，必须是 GitHub Release 托管且以 `.tgz` 结尾。
-  当前 Release 的 v0.1.2 附件地址如上；若资产文件名包含版本号，应钉住
+  当前 Release 的 v0.1.3 附件地址如上；若资产文件名包含版本号，应钉住
   release tag，不要使用 `latest/download/`，否则下次发版后链接可能变为 404。
   没有预构建包时，直接从 Git 仓库源码安装也是受支持的路径。
 - 截图是另一种可选展示：在插件仓库根放 `screenshots.json`，列出 1–8 张
